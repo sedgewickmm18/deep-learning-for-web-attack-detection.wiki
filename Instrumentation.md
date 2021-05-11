@@ -50,3 +50,10 @@ The file /tmp/tomcat.trace/dataids will grow with the stack trace records. This 
 1033928,1126,17591,49,29,CATCH,Ljava/lang/Object;,ExceptionalExit
 1033929,1126,17591,49,29,METHOD_EXCEPTIONAL_EXIT,Ljava/lang/Object;,ExceptionalExit-Rethrow
 ```
+
+#### ToDo
+
+Obviously the stack trace recording is not sufficient the way it is right now. It lacks
+
+* Access to string arguments to extract features such as length, special characters and specific substrings
+* Timestamps
