@@ -1,0 +1,52 @@
+### Example
+
+#### Get the stuff
+
+![Tomcat](https://tomcat.apache.org/res/images/tomcat.png)
+
+* Download Tomcat from [here](https://downloads.apache.org/tomcat/tomcat-9/v9.0.45/bin/apache-tomcat-9.0.45.tar.gz).
+
+* Download [Nod4J](https://github.com/k-shimari/nod4j/releases/tag/v0.2.3)
+
+* Download [selogger](https://github.com/takashi-ishio/selogger/releases/tag/v0.2.3)
+
+* Download the tomcat sample [sample.war](http://tomcat.apache.org/tomcat-9.0-doc/appdev/sample/)
+
+#### Extract
+
+* Untar tomcat - it runs from the subdirectory where you unpack it. This subdirectory is typically referred to as $CATALINA_HOME
+
+* Copy nod4j and selogger into $CATALINA_HOME/lib
+
+* Copy sample.war into $CATALINA/webapps
+
+* Create a file $CATALINA_HOME/bin/setenv.sh with the line
+`CATALINA_OPTS="$CATALINA_OPTS -javaagent:$CATALINA_HOME/lib/selogger-0.2.3.jar=output=/tmp/tomcat.trace"` 
+
+* Run tomcat with `$CATALINA_HOME/bin/startup.sh`
+
+#### View
+
+The file /tmp/tomcat.trace/dataids will grow with the stack trace records. This is how it looks like:
+
+```
+1033911,1126,17591,45,16,CALL,V,CallType=Static,Instruction=INVOKESTATIC,Owner=org/apache/el/util/MessageFactory,Name=get,Desc=(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+1033912,1126,17591,45,16,CALL_PARAM,Ljava/lang/Object;,CallParent=1033911,Index=0,Type=Ljava/lang/String;
+1033913,1126,17591,45,16,CALL_PARAM,Ljava/lang/Object;,CallParent=1033911,Index=1,Type=[Ljava/lang/Object;
+1033914,1126,17591,45,16,CALL_RETURN,Ljava/lang/Object;,CallParent=1033911,Type=Ljava/lang/String;
+1033915,1126,17591,45,17,CALL,V,CallType=ReceiverNotInitialized,NewParent=1033903,Instruction=INVOKESPECIAL,Owner=javax/el/ELException,Name=<init>,Desc=(Ljava/lang/String;)V
+1033916,1126,17591,45,17,CALL_PARAM,Ljava/lang/Object;,CallParent=1033915,Index=1,Type=Ljava/lang/String;
+1033917,1126,17591,45,17,CALL_RETURN,V,CallParent=1033915,Type=V
+1033918,1126,17591,45,17,NEW_OBJECT_CREATED,Ljava/lang/Object;,CallParent=1033915,NewParent=1033903
+1033919,1126,17591,45,18,METHOD_THROW,Ljava/lang/Object;,
+1033920,1126,17591,45,19,LABEL,I,Label=L00019
+1033921,1126,17591,48,23,LOCAL_LOAD,Ljava/lang/Object;,Var=1,Name=image,Type=Ljava/lang/String;
+1033922,1126,17591,48,24,PUT_INSTANCE_FIELD,Ljava/lang/Object;,Owner=org/apache/el/parser/AstDotSuffix,FieldName=image,Type=Ljava/lang/String;
+1033923,1126,17591,48,24,PUT_INSTANCE_FIELD_VALUE,Ljava/lang/Object;,Parent=1033922,Owner=org/apache/el/parser/AstDotSuffix,FieldName=image,Type=Ljava/lang/String;
+1033924,1126,17591,48,25,LABEL,I,Label=L00025
+1033925,1126,17591,49,27,METHOD_NORMAL_EXIT,V,
+1033926,1126,17591,49,28,LABEL,I,Label=L00028
+1033927,1126,17591,49,29,CATCH_LABEL,I,ExceptionalExit
+1033928,1126,17591,49,29,CATCH,Ljava/lang/Object;,ExceptionalExit
+1033929,1126,17591,49,29,METHOD_EXCEPTIONAL_EXIT,Ljava/lang/Object;,ExceptionalExit-Rethrow
+```
