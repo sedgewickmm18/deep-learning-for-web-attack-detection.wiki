@@ -1,0 +1,65 @@
+### Intro
+
+Starting with a couple of links. 
+
+[Auto-Encoding Variational Bayes](https://arxiv.org/pdf/1312.6114)
+
+[Important weighted autoencoders](https://arxiv.org/pdf/1509.00519.pdf)
+
+[Tighter Variational Bounds are Not Necessarily Better](https://www.robots.ox.ac.uk/~mobile/Papers/2018ARXIV_rainforth.pdf)
+
+It took less than half the epochs to train on an IWAE ELBO with 10 samples compared to the regular ELBO.
+
+Here the corresponding [notebook](https://github.com/sedgewickmm18/mmfunctions/blob/master/MonitorKDEAnomalyScorePump096.ipynb)
+
+Note that it's approximating the distribution of vibration with regard to speed, so it's not an autoencoder at all - or rather one without a decoder, so I'm getting the following code-snippet for the iwae ELBO. 
+
+<tiny> I'm including it here because I never get it right the first (or second or even third) time when I code stuff like that.</tiny>
+
+```
+    def iwae(self, x, y, k_samples):                                                                                                         
+                                                                                                                                             
+        log_iw = None                                                                                                                        
+        for _ in range(k_samples):                                                                                                           
+                                                                                                                                             
+                                                                                                                                             
+            # Encode - sample from the encoder                                                                                               
+            #  Latent variables mean,variance: mu_enc, log_var_enc                                                                           
+            # y_pred: Sample from q(z|x) by passing data through encoder and reparametrizing                                                
+            y_pred, mu_enc, log_var_enc = self.forward(x)                                                                                    
+                                                                                                                                             
+            # there is not much of a decoder - hence we use the identity below as decoder 'stub'                                             
+            dec_mu = mu_enc                                                                                                                  
+            dec_log_var = log_var_enc                                                                                                        
+                                                                                                                                             
+            # Sample from p(x|z) by sampling from q(z|x), passing through decoder (y_pred)                                                   
+            # likelihood of observing y given Variational decoder mu and sigma - reconstruction error                                        
+            log_qzCx = ll_gaussian(y, dec_mu, dec_log_var)                                                                                   
+                                                                                                                                             
+            # KL (well, not true for IWAE) - prior probability of y_pred w.r.t. N(0,1)                                                       
+            log_pz = ll_gaussian(y_pred, self.prior_mu, torch.log(torch.tensor(self.prior_sigma)))                                           
+                                                                                                                                             
+            # KL (well, not true for IWAE) - probability of y_pred w.r.t the decoded variational likelihood                                  
+            log_pxCz = ll_gaussian(y_pred, dec_mu, dec_log_var)                                                                              
+                                                                                                                                             
+            i_sum = log_qzCx + log_pz - log_pxCz                                                                                             
+            if log_iw is None:                                                                                                               
+                log_iw = i_sum                                                                                                               
+            else:                                                                                                                            
+                log_iw = torch.cat([log_iw, i_sum], 1)                                                                                       
+                                                                                                                                             
+        # loss calculation                                                                                                                   
+        log_iw = log_iw.reshape(-1, k_samples)                                                                                               
+                                                                                                                                             
+        iwelbo = torch.logsumexp(log_iw, dim=1) - np.log(k_samples)                                                                          
+                                                                                                                                             
+        return iwelbo.mean()                                    
+```
+
+### VAEs and Natural Language
+
+[A Stable Variational Autoencoder for Text Modelling](https://www.aclweb.org/anthology/W19-8673.pdf)
+
+together with the corresponding [github repo](https://github.com/ruizheliUOA/HR-VAE)
+
+I'm looking into that tomorrow ...
