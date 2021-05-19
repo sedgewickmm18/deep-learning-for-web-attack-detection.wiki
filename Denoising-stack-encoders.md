@@ -43,13 +43,22 @@ test_set = convert(test_set)
 ````
 
 
-# 2. #Tensors are arrays which contains elements of same datatypes. It's a pytorch array.
-#Tensor tensors are the multidimentional matrix with single type. It accepts list of lists.
+# 2. #Tensors are arrays which contain elements of same datatype. Tensor is pytorch array.
+#Torch tensors are the multidimensional matrix with single type. It accepts list of lists.
 ````
 training_set=torch.FloatTensor(training_set)
 test_set=torch.FloatTensor(test_set)
 ````
-# 3. #Creating the architecture of Neural Network. Structure will change based on number of inputs/ Features. All traces from 1 source will be 1 vector representing multiple inputs. 
+# 3. #Creating the architecture of Neural Network. Structure will change based on number of inputs/ Features/n. All traces from 1 source will be 1 vector representing multiple inputs. 
+##############################
+````
+nb_movies=n
+self.fc1 = nn.Linear(n, n/2)
+self.fc2 = nn.Linear(n/2, n/4)
+self.fc3 = nn.Linear(n/4, n/2)
+self.fc4 = nn.Linear(n/2, n)
+````
+##############################
 ````
 class SAE(nn.Module):
     def __init__(self, ):
