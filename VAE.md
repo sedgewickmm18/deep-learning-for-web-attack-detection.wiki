@@ -56,16 +56,16 @@ So I'm getting the following code-snippet for the iwae ELBO.
         return iwelbo.mean()                                    
 ```
 
-# VAEs and Natural Language
+### VAEs and Natural Language
 
 [A Stable Variational Autoencoder for Text Modelling](https://www.aclweb.org/anthology/W19-8673.pdf)
 
 together with the corresponding [github repo](https://github.com/ruizheliUOA/HR-VAE)
 
-I'm looking into that tomorrow ...
+I'm looking into that tomorrow ... 
 
 
-# References 
+### References 
 
 References that turned out to be useful. 
 
