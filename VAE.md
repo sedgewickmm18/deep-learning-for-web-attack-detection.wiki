@@ -1,8 +1,8 @@
-# Introduction
+### Introduction
 
-To get a good overview on variational inference I'd start with the following [https://mpatacchiola.github.io/blog/2021/01/25/intro-variational-inference.html introductory text]
+To get a good overview on variational inference I'd start with the following [introductory text](https://mpatacchiola.github.io/blog/2021/01/25/intro-variational-inference.html)
 
-# First steps
+### First steps
 
 I implemented a variation NN with regular ELBO and the importance weighted variant for a different use case: approximating the distribution of vibration with regard to speed. Hence it's not an autoencoder in the strict sense - because it doesn't need a decoder.
 
@@ -10,7 +10,7 @@ As with regular VAEs loss function is the negative ELBO = Eq[log p(x|z)]−KL(q(
 
 I also implemented the importance weighted ELBO. It turned out that it took less than half the epochs to train on an IWAE ELBO with 10 samples compared to the regular ELBO and that the results are significantly better.
 
-Here the corresponding [https://github.com/sedgewickmm18/mmfunctions/blob/master/MonitorKDEAnomalyScorePump096.ipynb notebook]
+Here the corresponding notebook](https://github.com/sedgewickmm18/mmfunctions/blob/master/MonitorKDEAnomalyScorePump096.ipynb)
 
 So I'm getting the following code-snippet for the iwae ELBO. 
 
@@ -58,9 +58,9 @@ So I'm getting the following code-snippet for the iwae ELBO.
 
 # VAEs and Natural Language
 
-[https://www.aclweb.org/anthology/W19-8673.pdf A Stable Variational Autoencoder for Text Modelling]
+[A Stable Variational Autoencoder for Text Modelling](https://www.aclweb.org/anthology/W19-8673.pdf)
 
-together with the corresponding [https://github.com/ruizheliUOA/HR-VAE github repo]
+together with the corresponding [github repo](https://github.com/ruizheliUOA/HR-VAE)
 
 I'm looking into that tomorrow ...
 
@@ -69,8 +69,8 @@ I'm looking into that tomorrow ...
 
 References that turned out to be useful. 
 
-[https://arxiv.org/pdf/1312.6114 Auto-Encoding Variational Bayes]
+[Auto-Encoding Variational Bayes](https://arxiv.org/pdf/1312.6114)
 
-[https://arxiv.org/pdf/1509.00519.pdf Important weighted autoencoders]
+[Important weighted autoencoders](https://arxiv.org/pdf/1509.00519.pdf)
 
-[https://www.robots.ox.ac.uk/~mobile/Papers/2018ARXIV_rainforth.pdf Tighter Variational Bounds are Not Necessarily Better]
+[Tighter Variational Bounds are Not Necessarily Better](https://www.robots.ox.ac.uk/~mobile/Papers/2018ARXIV_rainforth.pdf)
