@@ -78,7 +78,7 @@ class SAE(nn.Module):
 
 sae = SAE()
 criterion = nn.MSELoss()    #We need to consider F1 score and reconstruction error should be E=||x−X||2
-optimizer = optim.RMSprop(sae.parameters(), lr = 0.01, weight_decay = 0.5)   #Need to check best value for learning rate and with ADM optimizer as well. Not sure which one gives best results.
+optimizer = optim.RMSprop(sae.parameters(), lr = 0.01, weight_decay = 0.5)   #Need to check best value for learning rate and best optimizer between RMSpron and ADM. 
 ````
 
 # 4. #Training the SAE
