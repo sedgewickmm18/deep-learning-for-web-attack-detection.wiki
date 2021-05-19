@@ -40,6 +40,8 @@ ratings (1,2,3,4,5)--> This can be used for attack classification. /Target varia
 `training_set = convert(training_set)`
 `test_set = convert(test_set)`
 
+
+
 # 2. #Tensors are arrays which contains elements of same datatypes. Its a pytorch array.
 #Tensor tensors are the multidimentional matrix with single type. It accepts list of lists.
 
@@ -61,7 +63,7 @@ ratings (1,2,3,4,5)--> This can be used for attack classification. /Target varia
         `x = self.activation(self.fc1(x))`
         `x = self.activation(self.fc2(x))`
         `x = self.activation(self.fc3(x))`
-        `x = self.fc4(x)`
+        `x = self.fc4(x)``````
         `return x`
 
 `sae = SAE()`
