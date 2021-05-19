@@ -11,7 +11,7 @@
 
 
 #### Anomaly Detection
-
+* [Approach 1: Denoising-stack-encoders](https://github.com/sedgewickmm18/deep-learning-for-web-attack-detection/wiki/Denoising-stack-encoders)
 
 #### QRadar
 
