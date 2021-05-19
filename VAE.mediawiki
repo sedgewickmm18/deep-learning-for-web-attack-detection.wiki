@@ -1,8 +1,8 @@
-### Introduction
+# Introduction
 
 To get a good overview on variational inference I'd start with the following [introductory text](https://mpatacchiola.github.io/blog/2021/01/25/intro-variational-inference.html)
 
-### First steps
+# First steps
 
 I implemented a variation NN with regular ELBO and the importance weighted variant for a different use case: approximating the distribution of vibration with regard to speed. Hence it's not an autoencoder in the strict sense - because it doesn't need a decoder.
 
