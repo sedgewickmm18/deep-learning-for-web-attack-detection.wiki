@@ -28,64 +28,64 @@ ratings (1,2,3,4,5)--> This can be used for attack classification. /Target varia
 
 # 1: Observations in lines and features in columns for autoencoder.
 #Converts training_set and test_set into list of lists.
-def convert(data):
-    new_data = []
-    for id_users in range (1,nb_users+1):
-        id_movies=data[data[:,0]==id_users][:,1]
-        id_ratings=data[data[:,0]==id_users][:,2]
-        ratings=np.zeros(nb_movies)
-        ratings[id_movies-1]=id_ratings
-        new_data.append(list(ratings))
-    return new_data
-training_set = convert(training_set)
-test_set = convert(test_set)
+`def convert(data):`
+    `new_data = []`
+    `for id_users in range (1,nb_users+1):`
+        `id_movies=data[data[:,0]==id_users][:,1]`
+        `id_ratings=data[data[:,0]==id_users][:,2]`
+        `ratings=np.zeros(nb_movies)`
+        `ratings[id_movies-1]=id_ratings`
+        `new_data.append(list(ratings))`
+    `return new_data`
+`training_set = convert(training_set)`
+`test_set = convert(test_set)`
 
 # 2. #Tensors are arrays which contains elements of same datatypes. Its a pytorch array.
 #Tensor tensors are the multidimentional matrix with single type. It accepts list of lists.
 
-training_set=torch.FloatTensor(training_set)
-test_set=torch.FloatTensor(test_set)
+`training_set=torch.FloatTensor(training_set)`
+`test_set=torch.FloatTensor(test_set)`
 
 # 3. #Creating the architecture of Neural Network
 
-class SAE(nn.Module):
-    def __init__(self, ):
-        super(SAE,self).__init__()
-        self.fc1 = nn.Linear(nb_movies, 20)
-        self.fc2 = nn.Linear(20, 10)
-        self.fc3 = nn.Linear(10, 20)
-        self.fc4 = nn.Linear(20, nb_movies)
-        self.activation = nn.Sigmoid()    # we need to use Relu here.
+`class SAE(nn.Module):`
+    `def __init__(self, ):`
+        `super(SAE,self).__init__()`
+        `self.fc1 = nn.Linear(nb_movies, 20)`
+        `self.fc2 = nn.Linear(20, 10)`
+        `self.fc3 = nn.Linear(10, 20)`
+        `self.fc4 = nn.Linear(20, nb_movies)`
+        `self.activation = nn.Sigmoid()    # we need to use Relu here.`
     
-    def forward(self, x):
-        x = self.activation(self.fc1(x))
-        x = self.activation(self.fc2(x))
-        x = self.activation(self.fc3(x))
-        x = self.fc4(x)
-        return x
+    `def forward(self, x):`
+        `x = self.activation(self.fc1(x))`
+        `x = self.activation(self.fc2(x))`
+        `x = self.activation(self.fc3(x))`
+        `x = self.fc4(x)`
+        `return x`
 
-sae = SAE()
-criterion = nn.MSELoss()    #We need to consider F1 score and reconstruction error is given by E=||x−X||2
-optimizer = optim.RMSprop(sae.parameters(), lr = 0.01, weight_decay = 0.5)   #Need to check best value for learning rate and with ADM optimizer.
+`sae = SAE()`
+`criterion = nn.MSELoss()    #We need to consider F1 score and reconstruction error is given by E=||x−X||2`
+`optimizer = optim.RMSprop(sae.parameters(), lr = 0.01, weight_decay = 0.5)   #Need to check best value for learning rate and with ADM optimizer.`
 
 # 4. #Training the SAE
-nb_epoch = 200   # Need to check best epoch value.
+`nb_epoch = 200   # Need to check best epoch value.`
 
-for epoch in range (1, nb_epoch+1):
-    train_loss = 0
-    s= 0.
-    for id_user in range(nb_users):
-        input = Variable(training_set[id_user]).unsqueeze(0)
-        target = input.clone()
-        if torch.sum(target.data > 0) > 0:
-            output = sae(input)
-            target.require_grad = False
-            output[target == 0] = 0
-            loss = criterion(output, target)    # Here the reconstruction error is given by E=||x−X||2
-            mean_corrector = nb_movies/float(torch.sum(target.data > 0) + 1e-10)
-            loss.backward()
-            train_loss += np.sqrt(loss.data * mean_corrector)
-            s += 1.
-            optimizer.step()
-    print("epoch: "+str(epoch)+" loss: "+str(train_loss/s))
+`for epoch in range (1, nb_epoch+1):`
+    `train_loss = 0`
+    `s= 0.`
+    `for id_user in range(nb_users):`
+        `input = Variable(training_set[id_user]).unsqueeze(0)`
+        `target = input.clone()`
+        `if torch.sum(target.data > 0) > 0:`
+            `output = sae(input)`
+            `target.require_grad = False`
+            `output[target == 0] = 0`
+            `loss = criterion(output, target)    # Here the reconstruction error is given by E=||x−X||2`
+            `mean_corrector = nb_movies/float(torch.sum(target.data > 0) + 1e-10)`
+            `loss.backward()`
+            `train_loss += np.sqrt(loss.data * mean_corrector)`
+            `s += 1.`
+            `optimizer.step()`
+    `print("epoch: "+str(epoch)+" loss: "+str(train_loss/s))`
 
