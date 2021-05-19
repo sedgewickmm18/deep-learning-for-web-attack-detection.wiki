@@ -28,26 +28,27 @@ ratings (1,2,3,4,5)--> This can be used for attack classification. /Target varia
 
 # 1: Observations in lines and features in columns for autoencoder.
 #Converts training_set and test_set into list of lists.
-`def convert(data):`
-    `new_data = []`
-    `for id_users in range (1,nb_users+1):`
-        `id_movies=data[data[:,0]==id_users][:,1]`
-        `id_ratings=data[data[:,0]==id_users][:,2]`
-        `ratings=np.zeros(nb_movies)`
-        `ratings[id_movies-1]=id_ratings`
-        `new_data.append(list(ratings))`
-    `return new_data`
-`training_set = convert(training_set)`
-`test_set = convert(test_set)`
-
+````
+def convert(data):
+    new_data = []
+    for id_users in range (1,nb_users+1):
+        id_movies=data[data[:,0]==id_users][:,1]
+        id_ratings=data[data[:,0]==id_users][:,2]
+        ratings=np.zeros(nb_movies)
+        ratings[id_movies-1]=id_ratings
+        new_data.append(list(ratings))
+    return new_data
+training_set = convert(training_set)
+test_set = convert(test_set)
+````
 
 
 # 2. #Tensors are arrays which contains elements of same datatypes. Its a pytorch array.
 #Tensor tensors are the multidimentional matrix with single type. It accepts list of lists.
-
-`training_set=torch.FloatTensor(training_set)`
-`test_set=torch.FloatTensor(test_set)`
-
+````
+training_set=torch.FloatTensor(training_set)
+test_set=torch.FloatTensor(test_set)
+````
 # 3. #Creating the architecture of Neural Network
 
 `class SAE(nn.Module):`
