@@ -22,9 +22,9 @@
 
 
 # Functions which can be used for auto encoders: 
-users--> can be replaced with logs coming from ip address
-movies--> these are the features
-ratings (1,2,3,4,5)--> This can be used for attack classification. /Target variable
+users--> can be replaced with logs coming from ip address/ Source.
+movies--> these are the features/ Dimentions. 
+ratings (1,2,3,4,5)--> This can be used for attack classification. /Target variable.
 
 # 1: Observations in lines and features in columns for autoencoder.
 #Converts training_set and test_set into list of lists.
@@ -43,13 +43,13 @@ test_set = convert(test_set)
 ````
 
 
-# 2. #Tensors are arrays which contains elements of same datatypes. Its a pytorch array.
+# 2. #Tensors are arrays which contains elements of same datatypes. It's a pytorch array.
 #Tensor tensors are the multidimentional matrix with single type. It accepts list of lists.
 ````
 training_set=torch.FloatTensor(training_set)
 test_set=torch.FloatTensor(test_set)
 ````
-# 3. #Creating the architecture of Neural Network. Structure will change based on inputs. All traces from 1 source will be 1 vector representing multiple inputs. 
+# 3. #Creating the architecture of Neural Network. Structure will change based on number of inputs/ Features. All traces from 1 source will be 1 vector representing multiple inputs. 
 ````
 class SAE(nn.Module):
     def __init__(self, ):
@@ -58,7 +58,7 @@ class SAE(nn.Module):
         self.fc2 = nn.Linear(20, 10)
         self.fc3 = nn.Linear(10, 20)
         self.fc4 = nn.Linear(20, nb_movies)
-        self.activation = nn.Sigmoid()    # we need to use Relu here.
+        self.activation = nn.Sigmoid()    # we need to use activation technique as Relu here. 
     
     def forward(self, x):
         x = self.activation(self.fc1(x))
@@ -68,8 +68,8 @@ class SAE(nn.Module):
         return x
 
 sae = SAE()
-criterion = nn.MSELoss()    #We need to consider F1 score and reconstruction error is given by E=||x−X||2
-optimizer = optim.RMSprop(sae.parameters(), lr = 0.01, weight_decay = 0.5)   #Need to check best value for learning rate and with ADM optimizer.
+criterion = nn.MSELoss()    #We need to consider F1 score and reconstruction error should be E=||x−X||2
+optimizer = optim.RMSprop(sae.parameters(), lr = 0.01, weight_decay = 0.5)   #Need to check best value for learning rate and with ADM optimizer as well. Not sure which one gives best results.
 ````
 
 # 4. #Training the SAE
@@ -80,13 +80,13 @@ for epoch in range (1, nb_epoch+1):
     train_loss = 0
     s= 0.
     for id_user in range(nb_users):
-        input = Variable(training_set[id_user]).unsqueeze(0)
+        input = Variable(training_set[id_user]).unsqueeze(0)    # This converts vector or 1 dimensional data to multidimensional matrix.
         target = input.clone()
         if torch.sum(target.data > 0) > 0:
             output = sae(input)
             target.require_grad = False
             output[target == 0] = 0
-            loss = criterion(output, target)    # Here the reconstruction error is given by E=||x−X||2
+            loss = criterion(output, target)    # Here the reconstruction error should be E=||x−X||2
             mean_corrector = nb_movies/float(torch.sum(target.data > 0) + 1e-10)
             loss.backward()
             train_loss += np.sqrt(loss.data * mean_corrector)
