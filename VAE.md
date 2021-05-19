@@ -1,18 +1,18 @@
-### Intro
+### Introduction
 
-Starting with a couple of links. 
+To get a good overview on variational inference I'd start with the following [introductory text](https://mpatacchiola.github.io/blog/2021/01/25/intro-variational-inference.html)
 
-[Auto-Encoding Variational Bayes](https://arxiv.org/pdf/1312.6114)
+### First steps
 
-[Important weighted autoencoders](https://arxiv.org/pdf/1509.00519.pdf)
+I implemented a variation NN with regular ELBO and the importance weighted variant for a different use case: approximating the distribution of vibration with regard to speed. Hence it's not an autoencoder in the strict sense - because it doesn't need a decoder.
 
-[Tighter Variational Bounds are Not Necessarily Better](https://www.robots.ox.ac.uk/~mobile/Papers/2018ARXIV_rainforth.pdf)
+$Eq[logp(x|z)]−KL(q(z)∥p(z))$
 
 It took less than half the epochs to train on an IWAE ELBO with 10 samples compared to the regular ELBO.
 
 Here the corresponding [notebook](https://github.com/sedgewickmm18/mmfunctions/blob/master/MonitorKDEAnomalyScorePump096.ipynb)
 
-Note that it's approximating the distribution of vibration with regard to speed, so it's not an autoencoder at all - or rather one without a decoder, so I'm getting the following code-snippet for the iwae ELBO. 
+So I'm getting the following code-snippet for the iwae ELBO. 
 
 <tiny> I'm including it here because I never get it right the first (or second or even third) time when I code stuff like that.</tiny>
 
@@ -63,3 +63,14 @@ Note that it's approximating the distribution of vibration with regard to speed,
 together with the corresponding [github repo](https://github.com/ruizheliUOA/HR-VAE)
 
 I'm looking into that tomorrow ...
+
+
+# References 
+
+References that turned out to be useful. 
+
+[Auto-Encoding Variational Bayes](https://arxiv.org/pdf/1312.6114)
+
+[Important weighted autoencoders](https://arxiv.org/pdf/1509.00519.pdf)
+
+[Tighter Variational Bounds are Not Necessarily Better](https://www.robots.ox.ac.uk/~mobile/Papers/2018ARXIV_rainforth.pdf)
