@@ -94,3 +94,4 @@ for epoch in range (1, nb_epoch+1):
             optimizer.step()
     print("epoch: "+str(epoch)+" loss: "+str(train_loss/s))
 ````
+# 5. Checking how can we introduce Denoising factor in Stack Auto Encoder (SAE)
