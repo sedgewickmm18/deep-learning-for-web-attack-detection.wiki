@@ -1,0 +1,10 @@
+### Introduction
+
+
+### Approaches
+
+The following article [Web Application Attack Detection using Deep Learning](https://www.researchgate.net/publication/345554621_Web_Application_Attack_Detection_using_Deep_Learning) proposes to convert the raw HTTP request data to a single fixed-length
+string and pass it to an LSTM based autoencoder.
+We could definitively do the same for stack traces. 
+
+Besides, the article proposes two separate LSTMs, an autoencoder to sift out 
