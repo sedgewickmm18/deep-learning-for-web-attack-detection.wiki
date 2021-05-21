@@ -68,7 +68,8 @@ class SAE(nn.Module):
         self.fc3 = nn.Linear(10, 20)
         self.fc4 = nn.Linear(20, nb_movies)
         self.activation = nn.Sigmoid()    # we need to use activation technique as Relu here. 
-    
+        #self.activation = nn.ReLU()
+
     def forward(self, x):
         x = self.activation(self.fc1(x))
         x = self.activation(self.fc2(x))
@@ -79,6 +80,8 @@ class SAE(nn.Module):
 sae = SAE()
 criterion = nn.MSELoss()    #We need to consider F1 score and reconstruction error should be E=||x−X||2
 optimizer = optim.RMSprop(sae.parameters(), lr = 0.01, weight_decay = 0.5)   #Need to check best value for learning rate and best optimizer between RMSpron and ADM. 
+#optimizer = optim.Adm(sae.parameters(), lr = 0.01, weight_decay = 0.5)
+
 ````
 
 # 4. #Training the SAE
