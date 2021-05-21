@@ -25,7 +25,15 @@
 
 * Run tomcat with `$CATALINA_HOME/bin/startup.sh`
 
-#### View
+#### Use Tomcat
+
+Point your browser to `localhost:8080/sample`
+
+
+![image](https://github.com/sedgewickmm18/deep-learning-for-web-attack-detection/blob/main/images/tomcat_hello_world.png)
+
+
+#### View traces
 
 The file /tmp/tomcat.trace/dataids will grow with the stack trace records. This is how it looks like:
 
