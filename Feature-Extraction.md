@@ -8,3 +8,7 @@ string and pass it to an LSTM based autoencoder.
 We could definitively do the same for stack traces.
 
 Besides, the article proposes two separate LSTMs, an autoencoder to sift out anomalous requests that are potential attacks and a second one to classify attacks.
+
+### Reference
+
+* [word2vec for logs](https://chapeau.freevariable.com/2015/12/using-word2vec-on-log-messages.html)
