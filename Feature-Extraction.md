@@ -9,6 +9,14 @@ We could definitively do the same for stack traces.
 
 Besides, the article proposes two separate LSTMs, an autoencoder to sift out anomalous requests that are potential attacks and a second one to classify attacks.
 
+### Experiments
+
+Applying gensim's word2vec to the selogger dataids.txt traces. 
+
+There is nothing spectacular in this 
+[notebook](https://github.com/sedgewickmm18/deep-learning-for-web-attack-detection/blob/main/PlayingAroundWithWord2Vec.ipynb), it serves as a starting point.
+
+
 ### Reference
 
 * [word2vec for logs](https://chapeau.freevariable.com/2015/12/using-word2vec-on-log-messages.html)
