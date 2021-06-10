@@ -8,7 +8,8 @@
 
 * Download [Nod4J](https://github.com/k-shimari/nod4j/releases/tag/v0.2.3)
 
-* Download [selogger](https://github.com/takashi-ishio/selogger/releases/tag/v0.2.3)
+* <del>Download [selogger](https://github.com/takashi-ishio/selogger/releases/tag/v0.2.3)</del>
+Clone git repository https://github.com/sedgewickmm18/selogger and build the package with `mvn package -Dmaven.test.skip=true`
 
 * Download the tomcat sample [sample.war](http://tomcat.apache.org/tomcat-9.0-doc/appdev/sample/)
 
@@ -35,7 +36,7 @@ Point your browser to `localhost:8080/sample`
 
 #### View traces
 
-The file /tmp/tomcat.trace/dataids will grow with the stack trace records. This is how it looks like:
+The file /tmp/tomcat.trace/dataids will grow with the stack trace records for **static** call. This is how it looks like:
 
 ```
 1033911,1126,17591,45,16,CALL,V,CallType=Static,Instruction=INVOKESTATIC,Owner=org/apache/el/util/MessageFactory,Name=get,Desc=(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
@@ -58,6 +59,26 @@ The file /tmp/tomcat.trace/dataids will grow with the stack trace records. This 
 1033928,1126,17591,49,29,CATCH,Ljava/lang/Object;,ExceptionalExit
 1033929,1126,17591,49,29,METHOD_EXCEPTIONAL_EXIT,Ljava/lang/Object;,ExceptionalExit-Rethrow
 ```
+
+Along with the static method description, the dynamic call including timestamps is logged in `recentdata.txt`. This is how it looks like:
+
+```
+134,3,3,1623346986063,java.lang.String@1ea80beb:"\"${catalina.base}/lib\",\"${catalina.base}/lib/*.jar\",\"${catalina.home}/lib\",\"${catalina.home}/lib/*.jar\"",27410,0,java.lang.String@1fa477b8:"",42803,0,java.lang.String@3149ea3e:"",42869,0
+136,3,3,1623346986063,java.lang.String@1ea80beb:"\"${catalina.base}/lib\",\"${catalina.base}/lib/*.jar\",\"${catalina.home}/lib\",\"${catalina.home}/lib/*.jar\"",27411,0,java.lang.String@1fa477b8:"",42804,0,java.lang.String@3149ea3e:"",42870,0
+137,3,3,1623346986063,java.lang.String@543e2ced:"",27412,0,java.lang.String@543e2ced:"",42805,0,java.lang.String@543e2ced:"",42871,0
+138,3,3,1623346986063,java.lang.String@1ea80beb:"\"${catalina.base}/lib\",\"${catalina.base}/lib/*.jar\",\"${catalina.home}/lib\",\"${catalina.home}/lib/*.jar\"",27413,0,java.lang.String@1fa477b8:"",42806,0,java.lang.String@3149ea3e:"",42872,0
+139,3,3,1623346986063,java.lang.String@543e2ced:"",27414,0,java.lang.String@543e2ced:"",42807,0,java.lang.String@543e2ced:"",42873,0
+140,3,3,1623346986063,false,27415,0,true,42808,0,true,42874,0
+142,2,2,1623346986063,141,42809,0,141,42875,0
+143,2,2,1623346986063,0,42810,0,0,42876,0
+144,2,2,1623346986063,java.net.URLClassLoader@2925bf5b,42811,0,java.net.URLClassLoader@2925bf5b,42877,0
+145,2,2,1623346986063,java.net.URLClassLoader@2925bf5b,42812,0,java.net.URLClassLoader@2925bf5b,42878,0
+146,1,1,1623346986063,141,27416,0
+147,1,1,1623346986063,0,27417,0
+148,1,1,1623346986063,java.lang.String@1ea80beb:"\"${catalina.base}/lib\",\"${catalina.base}/lib/*.jar\",\"${catalina.home}/lib\",\"${catalina.home}/lib/*.jar\"",27418,0
+```
+
+In both files the first entry is a **common* numeric index.
 
 #### ToDo
 
