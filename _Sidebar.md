@@ -4,23 +4,5 @@
 
 #### Instrumentation
 
-* [Instrumentation](https://github.com/sedgewickmm18/deep-learning-for-web-attack-detection/wiki/Instrumentation)
+* [Hands-On](https://github.com/sedgewickmm18/microk8s-spark-pulsar-etc/wiki/Hands-On)
 
-
-#### Feature Extraction
-
-* [Feature Extraction](https://github.com/sedgewickmm18/deep-learning-for-web-attack-detection/wiki/Feature-Extraction)
-
-
-#### Anomaly Detection
-* [Approach 1: Denoising-stack-encoders](https://github.com/sedgewickmm18/deep-learning-for-web-attack-detection/wiki/Denoising-stack-encoders)
-
-#### QRadar
-
-#### ToDo
-
-* [ToDo](https://github.com/sedgewickmm18/deep-learning-for-web-attack-detection/wiki/ToDo)
-
-#### Appendix
-
-* [VAEs and Text](https://github.com/sedgewickmm18/deep-learning-for-web-attack-detection/wiki/VAE)
