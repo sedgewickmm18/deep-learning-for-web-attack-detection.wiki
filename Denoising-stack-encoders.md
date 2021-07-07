@@ -1,5 +1,6 @@
-# Reference: https://jisajournal.springeropen.com/articles/10.1186/s13174-019-0115-x#Sec21
-# Features which can be considered for Denoising are 
+Reference: https://jisajournal.springeropen.com/articles/10.1186/s13174-019-0115-x#Sec21
+
+## Features which can be considered for Denoising are 
 
     1. Method execution time. Attack behaviors can result in abnormal method execution times, e.g., SQL injection attacks may execute faster than normal database queries.
     2. User Principal Name (UPN). UPN is the name of a system user in an e-mail format, such as my_name@my_domain_name. When attackers log into the test application using fake user principal names, the machine learning system can use this feature to detect it.
