@@ -33,7 +33,7 @@ So I'm getting the following code-snippet for the iwae ELBO.
             dec_log_var = log_var_enc                                                                                                        
                                                                                                                                              
             # Sample from p(x|z) by sampling from q(z|x), passing through decoder (y_pred)                                                   
-            # likelihood of observing y given Variational decoder mu and sigma - reconstruction error                                        
+            # log likelihood of observing y given Variational decoder mu and sigma - reconstruction error                                        
             log_qzCx = ll_gaussian(y, dec_mu, dec_log_var)                                                                                   
                                                                                                                                              
             # KL (well, not true for IWAE) - prior probability of y_pred w.r.t. N(0,1)                                                       
