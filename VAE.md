@@ -62,7 +62,28 @@ So I'm getting the following code-snippet for the iwae ELBO.
 
 together with the corresponding [github repo](https://github.com/ruizheliUOA/HR-VAE)
 
-I'm looking into that tomorrow ... 
+The timeseries data based example above comes with a single dimensional feature space and hence latent variable collapse doesn't play a role. Nevertheless, in intervals of the X-axis with few observed data ELBO maximization is mostly reflected in minimizing KL loss.
+
+Ruizhe Li et. al. are proposing a holistic regularisation variational autoencoder (HR-VAE) to avoid latent variable collapse. The start with an LSTM based VAE pass to generate the usual Normal distribution depending on hidden and cell state per timestamp. The loss function adds up the usual reconstruction error (expectation of observed data in terms of the variational distribution) and a KL loss to that prior that is averaged of all timestamps.
+
+The encoder's loss function deals with minimizing the distance to the prior, with the signature element of averaging over timestamps.
+```
+def loss(self, mu, logvar):
+        KLD = -0.5 * torch.sum(1 + logvar - mu.pow(2) - logvar.exp())
+        KLD = KLD / mu.shape[0]
+        return KLD
+```
+
+and the decoder's loss functions is about minimizing the reconstruction error
+```
+def loss(self, prod, target, weight):
+        recon_loss = F.cross_entropy(
+            prod.view(-1, prod.shape[2]), target[1:].view(-1),
+            ignore_index=0, reduction="sum")
+        return recon_loss
+```
+
+The author's claim their approach to be superior (in terms of low negative log likelihood and perplexity for known phrases) to generic VAE-LSTM, VAE-CNN and vMF-VAE (von Mises Fisher instead of Gaussian prior) when they applied the same 512-dimensional word2vec embedding. 
 
 
 ### References 
