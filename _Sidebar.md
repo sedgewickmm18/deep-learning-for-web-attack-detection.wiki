@@ -17,4 +17,8 @@
 
 #### QRadar
 
+#### Beyond plain Autoencoders
+
+* [Variational Autoencoders](https://github.com/sedgewickmm18/deep-learning-for-web-attack-detection/wiki/VAE)
+
 #### ToDo
