@@ -1,6 +1,8 @@
 ### Transformers
 
-For a gentle introduction see Jay Alammar's blog entry ["The illustrated transformer"](https://jalammar.github.io/illustrated-transformer/). Transformers implement attention seeking in a 
+For a gentle introduction see Jay Alammar's blog entry ["The illustrated transformer"](https://jalammar.github.io/illustrated-transformer/). Jay explains sequence-to-sequence models in a previous [blog](https://jalammar.github.io/visualizing-neural-machine-translation-mechanics-of-seq2seq-models-with-attention/) where he starts with context vectors from an RNN's hidden state and proceeds to attention seeking. 
+
+To be continued after my calls ...
 
 
 Of course the transformer element can be combined with other well known Deep Learning elements like VAEs, see for example the [Transformer VAE github repo](https://github.com/Fraser-Greenlee/transformer-vae) to implement the following architecture.
